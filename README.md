@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mori Technologies — website
 
-## Getting Started
+Corporate website for Mori Technologies Inc., an independent software engineering studio in Montréal.
 
-First, run the development server:
+- **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4
+- **Locales:** English at `/`, Canadian French at `/fr`
+- **Plan:** see [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md)
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (default `https://moritechnologies.com`) |
+| `NEXT_PUBLIC_FEATURE_EXPERIENCE` | `true` shows the Mori Experience promo and links (keep off until Phase 3) |
+| `RESEND_API_KEY` | Enables email delivery of contact inquiries. Without it, inquiries are logged server-side |
+| `CONTACT_TO` / `CONTACT_FROM` | Override inquiry recipient and sender |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where things live
 
-## Learn More
+- Copy (both languages): `src/i18n/dictionaries/en.ts`, `fr.ts`. French is type-checked against English.
+- Homepage section order: `src/app/[locale]/page.tsx`
+- Sections: `src/components/marketing/*`
+- Brand tokens (colours, type): `src/app/globals.css`
+- Feature flags and contact email: `src/config/site.ts`
 
-To learn more about Next.js, take a look at the following resources:
+Content marked `PLACEHOLDER` in the dictionaries (product names, case studies) must be replaced before launch.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The immersive `/experience` route (Three.js) is a separate later milestone. Three.js must never be imported outside `src/components/experience/`.
