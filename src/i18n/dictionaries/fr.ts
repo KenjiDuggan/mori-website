@@ -310,7 +310,8 @@ const fr: Dictionary = {
   },
 
   footer: {
-    tagline: "Studio indépendant de génie logiciel à Montréal.",
+    tagline: "Enracinés dans l’ingénierie. Conçus pour la croissance.",
+    description: "Studio indépendant de génie logiciel à Montréal.",
     company: "Entreprise",
     servicesHeading: "Services",
     connect: "Nous joindre",

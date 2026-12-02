@@ -28,7 +28,8 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
             <Link href={p("/")} aria-label={nav.home}>
               <Logo />
             </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/60">{footer.tagline}</p>
+            <p className="mt-6 font-display text-xl font-light leading-snug text-ivory/90">{footer.tagline}</p>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-ivory/55">{footer.description}</p>
             <a
               href={`mailto:${siteConfig.email}`}
               className="mt-6 inline-block font-display text-xl text-ivory underline decoration-ivory/25 underline-offset-[6px] transition-colors hover:decoration-ivory"

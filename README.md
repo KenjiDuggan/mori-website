@@ -19,7 +19,7 @@ npm run lint
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (default `https://moritechnologies.ca`) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (default `https://moritechnologies.com`) |
 | `NEXT_PUBLIC_FEATURE_EXPERIENCE` | `true` shows the Mori Experience promo and links (keep off until Phase 3) |
 | `RESEND_API_KEY` | Enables email delivery of contact inquiries. Without it, inquiries are logged server-side |
 | `CONTACT_TO` / `CONTACT_FROM` | Override inquiry recipient and sender |

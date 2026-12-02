@@ -7,9 +7,10 @@
  */
 export const siteConfig = {
   name: "Mori Technologies",
+  tagline: "Rooted in engineering. Built for growth.",
   legalName: "Mori Technologies Inc.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://moritechnologies.ca",
-  email: "hello@moritechnologies.ca",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://moritechnologies.com",
+  email: "hello@moritechnologies.com",
   city: "Montréal",
   region: "QC",
   country: "CA",

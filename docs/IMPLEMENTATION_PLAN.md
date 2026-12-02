@@ -127,5 +127,5 @@ Provider-agnostic helper in `src/lib/analytics.ts` (`track(event, props)`), wire
 1. Real product names and descriptions for the products section.
 2. Case studies that can be named publicly, or should they stay anonymized?
 3. Contact delivery: which inbox, and is Resend acceptable?
-4. Production domain (assumed `moritechnologies.ca` in `src/config/site.ts`).
+4. ~~Production domain~~ Confirmed: `moritechnologies.com`, contact `hello@moritechnologies.com`.
 5. Agency partnership terms to publish (white-label, subcontracting, rates).

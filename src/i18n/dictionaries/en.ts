@@ -311,7 +311,8 @@ const en = {
   },
 
   footer: {
-    tagline: "Independent software engineering studio in Montréal.",
+    tagline: "Rooted in engineering. Built for growth.",
+    description: "Independent software engineering studio in Montréal.",
     company: "Company",
     servicesHeading: "Services",
     connect: "Connect",

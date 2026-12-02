@@ -48,6 +48,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     name: siteConfig.legalName,
     url: siteConfig.url,
     email: siteConfig.email,
+    slogan: dict.footer.tagline,
+    knowsAbout: ["Web development", "Mobile development", "AI integration", "Technical consulting"],
     description: dict.meta.description,
     address: {
       "@type": "PostalAddress",
