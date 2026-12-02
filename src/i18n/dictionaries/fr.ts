@@ -167,10 +167,10 @@ const fr: Dictionary = {
         cta: "Découvrir Jinsei",
       },
       {
-        id: "product-one",
-        name: "Kumo",
-        tagline: "Tableau de bord des opérations pour les petites entreprises de services.",
-        tags: ["Web", "SaaS"],
+        id: "kommon",
+        name: "Kommon",
+        tagline: "Un nouveau produit Mori, bientôt sur mobile.", // TODO: replace with Kenji's description
+        tags: ["Mobile"],
         status: "En développement",
         nameJa: "",
         url: "",

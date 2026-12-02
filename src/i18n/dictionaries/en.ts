@@ -168,10 +168,10 @@ const en = {
         cta: "Visit Jinsei",
       },
       {
-        id: "product-one",
-        name: "Kumo", // PLACEHOLDER
-        tagline: "Operations dashboard for small service businesses.", // PLACEHOLDER
-        tags: ["Web", "SaaS"],
+        id: "kommon",
+        name: "Kommon",
+        tagline: "A new Mori product, coming soon to mobile.", // TODO: replace with Kenji's description
+        tags: ["Mobile"],
         status: "In development",
         nameJa: "",
         url: "",
