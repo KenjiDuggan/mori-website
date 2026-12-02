@@ -3,7 +3,7 @@ import { localePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { DashboardMock, SkillTreeMock } from "./product-mockups";
+import { DashboardMock, PhoneMock, SkillTreeMock } from "./product-mockups";
 import { ProductLink } from "./product-link";
 
 export function ProductsGrid({ dict }: { dict: Dictionary["work"] }) {
@@ -54,7 +54,7 @@ export function ProductsGrid({ dict }: { dict: Dictionary["work"] }) {
           </div>
           <div className="mt-auto px-7 pb-0 sm:px-9">
             <div className="translate-y-6 transition-transform duration-500 group-hover:translate-y-3">
-              {p.id === "jinsei" ? <SkillTreeMock /> : <DashboardMock />}
+              {p.id === "jinsei" ? <SkillTreeMock /> : p.id === "kommon" ? <PhoneMock /> : <DashboardMock />}
             </div>
           </div>
         </article>

@@ -168,14 +168,14 @@ const en = {
         cta: "Visit Jinsei",
       },
       {
-        id: "product-one",
-        name: "Kumo", // PLACEHOLDER
-        tagline: "Operations dashboard for small service businesses.", // PLACEHOLDER
-        tags: ["Web", "SaaS"],
-        status: "In development",
+        id: "kommon",
+        name: "Kommon",
+        tagline: "Borrow, share, connect. A neighbourhood lending app where condo and apartment residents lend, borrow and help each other within their building.",
+        tags: ["iOS", "Community"],
+        status: "On iOS · Android in development",
         nameJa: "",
-        url: "",
-        cta: "",
+        url: "https://apps.apple.com/us/app/kommon/id6767947675",
+        cta: "View on the App Store",
       },
     ],
     caseStudies: [
