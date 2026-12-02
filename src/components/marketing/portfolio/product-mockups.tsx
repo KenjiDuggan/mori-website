@@ -74,6 +74,44 @@ export function SkillTreeMock() {
   );
 }
 
+/** Kommon: two phones showing building listings and a request thread. */
+export function PhoneMock() {
+  const items = ["bg-sage/60", "bg-seal/50", "bg-forest/70", "bg-stone"];
+  return (
+    <div aria-hidden className="flex items-end justify-center gap-4">
+      <Phone>
+        <div className="h-1.5 w-1/2 rounded-full bg-ink/25" />
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {items.map((c, i) => (
+            <div key={i} className="rounded-lg border border-ink/10 p-1.5">
+              <div className={`aspect-square rounded-md ${c}`} />
+              <div className="mt-1.5 h-1 w-3/4 rounded-full bg-ink/20" />
+            </div>
+          ))}
+        </div>
+      </Phone>
+      <Phone className="hidden translate-y-6 sm:block">
+        <div className="h-1.5 w-2/5 rounded-full bg-ink/25" />
+        <div className="mt-3 space-y-2">
+          <div className="w-4/5 rounded-xl rounded-bl-sm bg-ivory px-2 py-2"><div className="h-1 w-full rounded-full bg-ink/25" /><div className="mt-1 h-1 w-2/3 rounded-full bg-ink/25" /></div>
+          <div className="ml-auto w-3/4 rounded-xl rounded-br-sm bg-forest px-2 py-2"><div className="h-1 w-full rounded-full bg-ivory/60" /></div>
+          <div className="w-2/3 rounded-xl rounded-bl-sm bg-ivory px-2 py-2"><div className="h-1 w-full rounded-full bg-ink/25" /></div>
+          <div className="ml-auto w-1/2 rounded-xl rounded-br-sm bg-forest px-2 py-2"><div className="h-1 w-full rounded-full bg-ivory/60" /></div>
+        </div>
+      </Phone>
+    </div>
+  );
+}
+
+function Phone({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={`w-40 rounded-[1.75rem] border-[5px] border-ink bg-paper p-3 pt-5 shadow-2xl shadow-ink/25 ${className}`}>
+      <div className="mx-auto -mt-3 mb-3 h-1.5 w-10 rounded-full bg-ink" />
+      <div className="h-56">{children}</div>
+    </div>
+  );
+}
+
 export function AssistantMock() {
   return (
     <div aria-hidden className="overflow-hidden rounded-xl border border-ink/10 bg-paper text-ink shadow-2xl shadow-ink/20">

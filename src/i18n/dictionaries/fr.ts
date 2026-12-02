@@ -169,12 +169,12 @@ const fr: Dictionary = {
       {
         id: "kommon",
         name: "Kommon",
-        tagline: "Un nouveau produit Mori, bientôt sur mobile.", // TODO: replace with Kenji's description
-        tags: ["Mobile"],
-        status: "En développement",
+        tagline: "Empruntez, partagez, connectez. Une application de prêt entre voisins où les résidents d’un même immeuble prêtent, empruntent et s’entraident.",
+        tags: ["iOS", "Communauté"],
+        status: "Sur iOS · Android en développement",
         nameJa: "",
-        url: "",
-        cta: "",
+        url: "https://apps.apple.com/us/app/kommon/id6767947675",
+        cta: "Voir sur l’App Store",
       },
     ],
     caseStudies: [

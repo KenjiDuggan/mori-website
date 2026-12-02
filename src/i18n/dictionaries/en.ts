@@ -170,12 +170,12 @@ const en = {
       {
         id: "kommon",
         name: "Kommon",
-        tagline: "A new Mori product, coming soon to mobile.", // TODO: replace with Kenji's description
-        tags: ["Mobile"],
-        status: "In development",
+        tagline: "Borrow, share, connect. A neighbourhood lending app where condo and apartment residents lend, borrow and help each other within their building.",
+        tags: ["iOS", "Community"],
+        status: "On iOS · Android in development",
         nameJa: "",
-        url: "",
-        cta: "",
+        url: "https://apps.apple.com/us/app/kommon/id6767947675",
+        cta: "View on the App Store",
       },
     ],
     caseStudies: [
