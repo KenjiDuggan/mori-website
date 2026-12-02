@@ -158,18 +158,24 @@ const en = {
     placeholderNote: "Sample content. Final products and case studies coming soon.",
     products: [
       {
+        id: "jinsei",
+        name: "Jinsei",
+        nameJa: "人生",
+        tagline: "Life is a skill tree. Turn anything you want to learn into a personalized skill map, log your practice and watch your mastery grow.",
+        tags: ["Web", "Learning"],
+        status: "Private beta",
+        url: "https://jinsei.moritechnologies.com/",
+        cta: "Visit Jinsei",
+      },
+      {
         id: "product-one",
         name: "Kumo", // PLACEHOLDER
         tagline: "Operations dashboard for small service businesses.", // PLACEHOLDER
         tags: ["Web", "SaaS"],
         status: "In development",
-      },
-      {
-        id: "product-two",
-        name: "Shiori", // PLACEHOLDER
-        tagline: "AI document assistant that turns PDFs into searchable answers.", // PLACEHOLDER
-        tags: ["AI", "Web"],
-        status: "Private beta",
+        nameJa: "",
+        url: "",
+        cta: "",
       },
     ],
     caseStudies: [
