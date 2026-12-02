@@ -6,7 +6,9 @@ import { MAX_FIELD, validateInquiry, type Inquiry } from "@/lib/inquiry";
  * Project inquiry endpoint.
  * - Validates input and drops obvious bots (honeypot field `website`).
  * - Sends via Resend when RESEND_API_KEY is set (CONTACT_TO overrides the inbox).
- * - Otherwise logs the inquiry server-side so local development works.
+ * - In development without a key, logs the inquiry so the form can be tested.
+ * - In production without a key, fails with 503 so the visitor sees the error
+ *   message (with the email fallback) instead of a false success.
  */
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -38,6 +40,11 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey && process.env.NODE_ENV === "production") {
+    // Never tell a visitor their inquiry was sent when it cannot be delivered.
+    console.error("[contact] RESEND_API_KEY is not set; inquiry could not be delivered");
+    return NextResponse.json({ ok: false, error: "delivery_unconfigured" }, { status: 503 });
+  }
   if (!apiKey) {
     console.info("[contact] RESEND_API_KEY not set; inquiry received:", {
       ...inquiry,
