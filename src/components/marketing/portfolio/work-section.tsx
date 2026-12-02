@@ -3,7 +3,8 @@ import { localePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { AssistantMock, DashboardMock } from "./product-mockups";
+import { DashboardMock, SkillTreeMock } from "./product-mockups";
+import { ProductLink } from "./product-link";
 
 export function ProductsGrid({ dict }: { dict: Dictionary["work"] }) {
   return (
@@ -22,7 +23,14 @@ export function ProductsGrid({ dict }: { dict: Dictionary["work"] }) {
                 {p.status}
               </span>
             </div>
-            <h3 className="mt-6 font-display text-4xl font-light">{p.name}</h3>
+            <h3 className="mt-6 font-display text-4xl font-light">
+              {p.name}
+              {p.nameJa ? (
+                <span lang="ja" className="ml-3 align-middle text-xl opacity-50">
+                  {p.nameJa}
+                </span>
+              ) : null}
+            </h3>
             <p className="mt-3 max-w-md leading-relaxed opacity-75">{p.tagline}</p>
             <ul className="mt-5 flex gap-2">
               {p.tags.map((t) => (
@@ -31,10 +39,22 @@ export function ProductsGrid({ dict }: { dict: Dictionary["work"] }) {
                 </li>
               ))}
             </ul>
+            {p.url ? (
+              <ProductLink
+                href={p.url}
+                product={p.id}
+                className={`mt-7 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors ${
+                  i === 0 ? "bg-ivory text-ink hover:bg-white" : "bg-forest text-ivory hover:bg-forest-2"
+                }`}
+              >
+                {p.cta}
+                <span aria-hidden>↗</span>
+              </ProductLink>
+            ) : null}
           </div>
           <div className="mt-auto px-7 pb-0 sm:px-9">
             <div className="translate-y-6 transition-transform duration-500 group-hover:translate-y-3">
-              {i === 0 ? <DashboardMock /> : <AssistantMock />}
+              {p.id === "jinsei" ? <SkillTreeMock /> : <DashboardMock />}
             </div>
           </div>
         </article>

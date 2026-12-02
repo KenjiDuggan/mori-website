@@ -157,18 +157,24 @@ const fr: Dictionary = {
     placeholderNote: "Contenu d’exemple. Produits et études de cas définitifs à venir.",
     products: [
       {
+        id: "jinsei",
+        name: "Jinsei",
+        nameJa: "人生",
+        tagline: "La vie est un arbre de compétences. Transformez tout ce que vous voulez apprendre en carte de compétences personnalisée, consignez vos pratiques et voyez votre maîtrise progresser.",
+        tags: ["Web", "Apprentissage"],
+        status: "Bêta privée",
+        url: "https://jinsei.moritechnologies.com/",
+        cta: "Découvrir Jinsei",
+      },
+      {
         id: "product-one",
         name: "Kumo",
         tagline: "Tableau de bord des opérations pour les petites entreprises de services.",
         tags: ["Web", "SaaS"],
         status: "En développement",
-      },
-      {
-        id: "product-two",
-        name: "Shiori",
-        tagline: "Assistant documentaire IA qui transforme vos PDF en réponses consultables.",
-        tags: ["IA", "Web"],
-        status: "Bêta privée",
+        nameJa: "",
+        url: "",
+        cta: "",
       },
     ],
     caseStudies: [
