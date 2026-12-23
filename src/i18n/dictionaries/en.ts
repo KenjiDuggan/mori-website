@@ -177,6 +177,16 @@ const en = {
         url: "https://apps.apple.com/us/app/kommon/id6767947675",
         cta: "View on the App Store",
       },
+      {
+        id: "odoru",
+        name: "Odoru",
+        nameJa: "",
+        tagline: "Learn bachata and salsa moves, combine them into sequences, and practise on the beat.",
+        tags: ["Web", "Dance"],
+        status: "Public beta",
+        url: "https://odoru.moritechnologies.com/app/discover",
+        cta: "Try Odoru",
+      },
     ],
     caseStudies: [
       {

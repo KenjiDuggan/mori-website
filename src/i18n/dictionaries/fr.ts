@@ -176,6 +176,16 @@ const fr: Dictionary = {
         url: "https://apps.apple.com/us/app/kommon/id6767947675",
         cta: "Voir sur l’App Store",
       },
+      {
+        id: "odoru",
+        name: "Odoru",
+        nameJa: "",
+        tagline: "Apprenez des mouvements de bachata et de salsa, enchaînez-les en séquences et pratiquez-les en rythme.",
+        tags: ["Web", "Danse"],
+        status: "Bêta publique · En anglais",
+        url: "https://odoru.moritechnologies.com/app/discover",
+        cta: "Essayer Odoru",
+      },
     ],
     caseStudies: [
       {
