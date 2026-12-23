@@ -103,6 +103,54 @@ export function PhoneMock() {
   );
 }
 
+/** Odoru: a move card with two dancers, its beat count and the skip and save buttons. */
+export function DanceMock() {
+  return (
+    <div aria-hidden className="mx-auto max-w-sm overflow-hidden rounded-t-3xl border border-b-0 border-ink/10 bg-paper text-ink shadow-2xl shadow-ink/20">
+      <div className="bg-stone/60">
+        <svg viewBox="0 0 320 170" className="block w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="160" cy="172" rx="150" ry="52" className="fill-sage/50" />
+          <g className="stroke-seal" strokeWidth="11">
+            <path d="M128 58 L126 92" strokeWidth="19" />
+            <path d="M124 98 L110 122 L104 148" />
+            <path d="M129 98 L138 122 L134 150" />
+            <path d="M130 58 L146 74 L160 68" strokeWidth="7" />
+            <path d="M124 58 L110 74 L118 88" strokeWidth="7" />
+          </g>
+          <circle cx="130" cy="32" r="12" className="fill-seal" />
+          <circle cx="119" cy="22" r="6" className="fill-seal" />
+          <g className="stroke-forest" strokeWidth="11">
+            <path d="M192 54 L194 90" strokeWidth="20" />
+            <path d="M190 97 L180 122 L186 148" />
+            <path d="M197 97 L208 121 L214 146" />
+            <path d="M190 54 L176 74 L160 68" strokeWidth="7" />
+            <path d="M197 54 L212 70 L204 86" strokeWidth="7" />
+          </g>
+          <circle cx="190" cy="27" r="12" className="fill-forest" />
+        </svg>
+      </div>
+      <div className="px-5 pb-10 pt-4">
+        <div className="h-2.5 w-2/5 rounded-full bg-ink/60" />
+        <div className="mt-3 flex items-center gap-1.5">
+          {[0, 1, 2, 3].map((i) => (
+            <span key={i} className={`h-2.5 w-2.5 rounded-full border-2 border-ink/50 ${i < 3 ? "bg-ink/50" : ""}`} />
+          ))}
+          <span className="ml-2 h-1.5 w-12 rounded-full bg-ink/20" />
+          <span className="h-1.5 w-10 rounded-full bg-ink/20" />
+        </div>
+        <div className="mt-4 flex justify-center gap-4">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink">
+            <svg viewBox="0 0 16 16" className="h-4 w-4 stroke-ink" strokeWidth="2" strokeLinecap="round"><path d="M3 3 L13 13 M13 3 L3 13" /></svg>
+          </span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-seal">
+            <svg viewBox="0 0 16 16" className="h-4 w-4 fill-ivory"><path d="M4 2 H12 V14 L8 11 L4 14 Z" /></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Phone({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`w-40 rounded-[1.75rem] border-[5px] border-ink bg-paper p-3 pt-5 shadow-2xl shadow-ink/25 ${className}`}>

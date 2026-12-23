@@ -1,64 +1,76 @@
+import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { DashboardMock, PhoneMock, SkillTreeMock } from "./product-mockups";
+import { DanceMock, DashboardMock, PhoneMock, SkillTreeMock } from "./product-mockups";
 import { ProductLink } from "./product-link";
+
+const MOCKS: Record<string, () => ReactNode> = {
+  jinsei: SkillTreeMock,
+  kommon: PhoneMock,
+  odoru: DanceMock,
+};
 
 export function ProductsGrid({ dict }: { dict: Dictionary["work"] }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      {dict.products.map((p, i) => (
-        <article
-          key={p.id}
-          className={`group flex flex-col overflow-hidden rounded-3xl border ${
-            i === 0 ? "border-forest bg-forest text-ivory" : "border-ink/10 bg-ivory text-ink"
-          }`}
-        >
-          <div className="p-7 sm:p-9">
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] opacity-60">{dict.productsLabel}</p>
-              <span className={`rounded-full border px-3 py-1 text-xs ${i === 0 ? "border-ivory/25" : "border-ink/15"}`}>
-                {p.status}
-              </span>
-            </div>
-            <h3 className="mt-6 font-display text-4xl font-light">
-              {p.name}
-              {p.nameJa ? (
-                <span lang="ja" className="ml-3 align-middle text-xl opacity-50">
-                  {p.nameJa}
+      {dict.products.map((p, i) => {
+        const Mock = MOCKS[p.id] ?? DashboardMock;
+        // An unpaired last card fills the row, with its text and preview side by side.
+        const wide = i > 0 && i % 2 === 0 && i === dict.products.length - 1;
+        return (
+          <article
+            key={p.id}
+            className={`group flex flex-col overflow-hidden rounded-3xl border ${
+              i === 0 ? "border-forest bg-forest text-ivory" : "border-ink/10 bg-ivory text-ink"
+            } ${wide ? "lg:col-span-2 lg:flex-row" : ""}`}
+          >
+            <div className={`p-7 sm:p-9 ${wide ? "lg:w-1/2" : ""}`}>
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] opacity-60">{dict.productsLabel}</p>
+                <span className={`rounded-full border px-3 py-1 text-xs ${i === 0 ? "border-ivory/25" : "border-ink/15"}`}>
+                  {p.status}
                 </span>
+              </div>
+              <h3 className="mt-6 font-display text-4xl font-light">
+                {p.name}
+                {p.nameJa ? (
+                  <span lang="ja" className="ml-3 align-middle text-xl opacity-50">
+                    {p.nameJa}
+                  </span>
+                ) : null}
+              </h3>
+              <p className="mt-3 max-w-md leading-relaxed opacity-75">{p.tagline}</p>
+              <ul className="mt-5 flex gap-2">
+                {p.tags.map((t) => (
+                  <li key={t} className="text-xs opacity-55">
+                    #{t}
+                  </li>
+                ))}
+              </ul>
+              {p.url ? (
+                <ProductLink
+                  href={p.url}
+                  product={p.id}
+                  className={`mt-7 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors ${
+                    i === 0 ? "bg-ivory text-ink hover:bg-white" : "bg-forest text-ivory hover:bg-forest-2"
+                  }`}
+                >
+                  {p.cta}
+                  <span aria-hidden>↗</span>
+                </ProductLink>
               ) : null}
-            </h3>
-            <p className="mt-3 max-w-md leading-relaxed opacity-75">{p.tagline}</p>
-            <ul className="mt-5 flex gap-2">
-              {p.tags.map((t) => (
-                <li key={t} className="text-xs opacity-55">
-                  #{t}
-                </li>
-              ))}
-            </ul>
-            {p.url ? (
-              <ProductLink
-                href={p.url}
-                product={p.id}
-                className={`mt-7 inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors ${
-                  i === 0 ? "bg-ivory text-ink hover:bg-white" : "bg-forest text-ivory hover:bg-forest-2"
-                }`}
-              >
-                {p.cta}
-                <span aria-hidden>↗</span>
-              </ProductLink>
-            ) : null}
-          </div>
-          <div className="mt-auto px-7 pb-0 sm:px-9">
-            <div className="translate-y-6 transition-transform duration-500 group-hover:translate-y-3">
-              {p.id === "jinsei" ? <SkillTreeMock /> : p.id === "kommon" ? <PhoneMock /> : <DashboardMock />}
             </div>
-          </div>
-        </article>
-      ))}
+            <div className={`mt-auto px-7 pb-0 sm:px-9 ${wide ? "lg:w-1/2 lg:pt-9" : ""}`}>
+              <div className="translate-y-6 transition-transform duration-500 group-hover:translate-y-3">
+                <Mock />
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </div>
   );
 }
